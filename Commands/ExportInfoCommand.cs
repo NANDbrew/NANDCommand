@@ -230,11 +230,13 @@ namespace NANDCommand.Commands
         {
             string separator = ",";
             Debug.Log("attempting to save part info");
-            string text = "index,transform,option name,base price,install cost,mass,mast height,max. sails,mast index,comment" + Environment.NewLine;
+            string text = "index,object name,option name,base price,install cost,mass,mast height,max. sails,mast index,comment" + Environment.NewLine;
             for (int i = 0; i < parts.availableParts.Count; i++)
             {
                 var part = parts.availableParts[i];
-                text += i.ToString() + Environment.NewLine;
+                text += $"{i},,,,,,,,,part {i}";
+                text += Environment.NewLine;
+
                 for (int j = 0; j < part.partOptions.Count; j++)
                 {
                     string comment = "";
@@ -250,7 +252,10 @@ namespace NANDCommand.Commands
                     if (mast == null)
                     {
                         mast = partOption.gameObject.GetComponentInChildren<Mast>();
-                        comment = "mast is child";
+                        if (mast != null)
+                        {
+                            comment = "mast is child";
+                        }
                     }
                     text += separator;
                     if (mast != null)
