@@ -14,7 +14,7 @@ namespace NANDCommand
     {
         public const string PLUGIN_ID = "com.nandbrew.nandcommand";
         public const string PLUGIN_NAME = "NANDCommand";
-        public const string PLUGIN_VERSION = "1.0.16";
+        public const string PLUGIN_VERSION = "1.0.17";
 
         //--settings--
         internal static int logLimit = 20000;
