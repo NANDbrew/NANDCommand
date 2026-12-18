@@ -23,7 +23,7 @@ namespace NANDCommand.Commands
                 ModConsoleLog.Error(Plugin.instance.Info, "can't find boat");
                 return;
             }
-
+            
             RecoveryPort port = GameObject.FindObjectsOfType<RecoveryPort>().OrderBy(s => (s.transform.position - Refs.observerMirror.transform.position).sqrMagnitude).FirstOrDefault();
             if (port == null)
             {
@@ -39,7 +39,8 @@ namespace NANDCommand.Commands
         private static IEnumerator MoveBoat(RecoveryPort port, Transform boat)
         {
             Plugin.instance.StartCoroutine(BoatMover.IMoveBoat(port.GetBoatPos(), port.boatPos.rotation, boat.transform));
-            yield return new WaitForFixedUpdate();
+            yield return new WaitUntil(() => BoatMover.movingBoat == true);
+
             yield return new WaitUntil(() => BoatMover.movingBoat == false);
             BoatMooringRopes ropes = boat.GetComponent<BoatMooringRopes>();
             ropes.MoorClosestRope(port.mooringFront);

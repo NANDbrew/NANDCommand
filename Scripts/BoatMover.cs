@@ -1,4 +1,5 @@
 ﻿using Crest;
+using HarmonyLib;
 using SailwindConsole;
 using System.Collections;
 using UnityEngine;
@@ -33,7 +34,11 @@ namespace NANDCommand.Scripts
                 damage.enabled = true;
 
                 boat.GetComponent<BoatProbes>().dontUpdateVelocity = true;
-
+                var bs = boat.GetComponent<RigidbodySafetyMonitor>();
+                if (bs != null)
+                {
+                    bs.enabled = false;
+                }
                 //yield return new WaitForFixedUpdate();
                 //yield return new WaitForFixedUpdate();
                 //yield return new WaitForEndOfFrame();
@@ -66,6 +71,9 @@ namespace NANDCommand.Scripts
                 yield return new WaitForEndOfFrame();
                 yield return new WaitForEndOfFrame();
 
+                yield return new WaitUntil(() => !GameState.loadingBoatLocalItems);
+
+                boat.GetComponent<BoatProbes>().dontUpdateVelocity = false;
                 boat.transform.rotation = targetRot;
                 boat.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
 
@@ -73,8 +81,10 @@ namespace NANDCommand.Scripts
                 yield return new WaitForFixedUpdate();
                 yield return new WaitForEndOfFrame();
                 yield return new WaitForEndOfFrame();
-
-                boat.GetComponent<BoatProbes>().dontUpdateVelocity = false;
+                if (bs != null)
+                {
+                    bs.enabled = true;
+                }
             }
             finally
             {
